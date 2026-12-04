@@ -1,147 +1,88 @@
+# logbroker
 
-<p align="center">
-  <img src="banner.png" width="100%">
-</p>
+A log-structured message broker written from scratch in C++20 on Linux, in the style of Kafka: producers append messages to a durable, append-only log, and consumers read from it at their own pace by offset.
 
-<h1 align="center">Reel Recommendation System</h1>
-<p align="center">A Hybrid ML-Powered Personalized Feed Engine</p>
+I'm building it as a learning project, to understand systems engineering in depth: file I/O and crash recovery, durability (`fsync`), networking (`epoll`), zero-copy transfer, and concurrency. Every design decision is recorded with its alternatives and trade-offs in [`docs/decisions.md`](docs/decisions.md).
 
----
+> **Status:** M0 (project skeleton) in progress. No broker functionality yet.
 
-# 🌟 1. Project Overview
-A modern short-video recommendation engine combining Content-Based Filtering, Collaborative Filtering, Popularity Modeling, Engagement Metrics, and Exploration-based Diversity.
+## Roadmap
 
----
+| Milestone | What it adds | Status |
+|---|---|---|
+| M0 | Build system, tests, sanitizers, hardware baseline | 🚧 in progress |
+| M1 | Append-only log on disk: record format, CRC32C checksums, crash recovery | ⏳ |
+| M2 | Log segments, sparse offset index, retention | ⏳ |
+| M3 | Durability: `fsync` policies, group commit | ⏳ |
+| M4 | TCP server: binary protocol, `epoll` event loop | ⏳ |
+| M5 | Topics, partitions, consumer offsets | ⏳ |
+| M6 | Batching, zero-copy fetch (`sendfile`), backpressure | ⏳ |
+| M7 | Multi-core concurrency model | ⏳ |
+| M8 | Replication (stretch goal) | ⏳ |
 
-# 🌟 2. Dataset Overview
-The dataset includes:
-- video_id
-- niche/category
-- title, clean_title
-- tags, clean_tags
-- duration_sec
-- views_total, likes, comments
-- retention_rate
-- first_3_sec_engagement
-- category_id
+## Requirements
 
----
+- Linux. Developed on Ubuntu 24.04 under WSL2.
+- A C++20 compiler: GCC 13+ or Clang 18+
+- CMake 3.25+ and Ninja
 
-# 🌟 3. System Architecture
-
-<p align="center">
-<pre>
-Flutter App → FastAPI Backend → Recommender Engine → MongoDB + Redis
-</pre>
-</p>
-
----
-
-# 🌟 4. Recommendation Pipeline
-
-## 1️⃣ Candidate Generation
-- Tag similarity
-- Item–item co-engagement
-- Popularity signals
-- Freshness boosts
-- Niche diversity
-
-## 2️⃣ Hybrid Scoring
-Score =  
-0.5 * ContentSimilarity  
-+ 0.3 * CollaborativeFiltering  
-+ 0.1 * Popularity  
-+ 0.1 * Exploration  
-
-## 3️⃣ Diversity Filters
-- Limit repeated creators  
-- Ensure niche variety  
-- Prioritize novelty  
-
----
-
-# 🌟 5. Features
-
-### 🔍 Content-Based Filtering
-TF-IDF / tag vectors + cosine similarity  
-
-### 👥 Collaborative Filtering
-User–item implicit matrix  
-Item–item similarity  
-
-### ⚡ Popularity Modeling
-views_total, likes, retention rate, first-3-sec engagement  
-
-### 🎲 Exploration
-Randomness + diversity  
-
----
-
-# 🌟 6. Repository Structure
-```
-root/
-│ backend/
-│   api/
-│   recommender/
-│   database/
-│   security/
-│ ml/
-│ data/
-│ README.md
+```bash
+sudo apt install build-essential cmake ninja-build
 ```
 
----
+GoogleTest is downloaded automatically by CMake (pinned to a release tag), so there's nothing else to install.
 
-# 🌟 7. API Documentation
+## Build and test
 
-### GET /feed
-Returns personalized ranked feed.
-
-### POST /events
-Logs user watch/like/skip activity.
-
-### POST /admin/reindex
-Refreshes model scoring caches.
-
----
-
-# 🌟 8. Security
-- JWT Authentication  
-- HTTPS enforced  
-- Rate-limiting via Redis  
-- No PII stored  
-
----
-
-# 🌟 9. Setup Instructions
-```
-git clone <repo>
-cd repo
-python -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-uvicorn backend.main:app --reload
+```bash
+cmake -S . -B build -G Ninja
+cmake --build build
+ctest --test-dir build --output-on-failure
+./build/logbroker
 ```
 
----
+## Sanitizer builds
 
-# 🌟 10. Contribution Guide
-- Use feature branches  
-- Descriptive commit messages  
-- Submit PRs  
+Sanitizers add runtime checks that catch bugs a normal build can miss. Each one uses its own build folder, so the normal build is never affected.
 
----
+**AddressSanitizer + UndefinedBehaviorSanitizer** catch out-of-bounds access, use-after-free, leaks and undefined behaviour:
 
-# 🌟 11. Future Enhancements
-- Deep embeddings  
-- Neural Collaborative Filtering  
-- Transformers for ranking  
-- RL-based personalization  
+```bash
+cmake -S . -B build-asan -G Ninja -DCMAKE_BUILD_TYPE=Debug -DBROKER_SANITIZE=address,undefined
+cmake --build build-asan && ctest --test-dir build-asan --output-on-failure
+```
 
----
+**ThreadSanitizer** catches data races between threads. It can't be combined with ASan:
 
-# 🌟 12. Credits
-IE Code NITK 2025–26  
-Team Members & Mentors  
+```bash
+cmake -S . -B build-tsan -G Ninja -DCMAKE_BUILD_TYPE=Debug -DBROKER_SANITIZE=thread
+cmake --build build-tsan && ctest --test-dir build-tsan --output-on-failure
+```
 
----
+### ThreadSanitizer on WSL2 / newer kernels
+
+If the TSan build fails with `FATAL: ThreadSanitizer: unexpected memory mapping`, the kernel's address-space randomisation (ASLR) is placing the program where TSan expects its shadow memory to be. Reduce the randomisation and rebuild:
+
+```bash
+sudo sysctl vm.mmap_rnd_bits=28
+```
+
+This lasts only until WSL (or the machine) restarts, so run it again before each TSan session. It slightly weakens ASLR, which is acceptable on a development machine but not on a server.
+
+## Project layout
+
+```
+logbroker/
+├── CMakeLists.txt          build definition
+├── include/logbroker/      public headers
+├── src/                    library sources + the thin main program
+├── tests/                  GoogleTest unit tests
+└── docs/
+    └── decisions.md        design decisions (ADRs) and roadmap
+```
+
+All real code lives in the `broker_core` library. The `logbroker` program and the `logbroker_tests` test runner both link against it.
+
+## Benchmarks
+
+None yet. Every number published here will come from a measured run, alongside its environment (CPU, kernel, filesystem, WSL2 or native, compiler and commit).
