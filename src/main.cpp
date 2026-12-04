@@ -1,6 +1,7 @@
 #include <iostream>
+#include "logbroker/version.hpp"
 
 int main() {
-    std::cout << "logbroker v0.0.1\n";
+    std::cout << "logbroker v" << logbroker::version() << "\n";
     return 0;
 }
