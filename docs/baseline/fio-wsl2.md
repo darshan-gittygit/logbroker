@@ -55,3 +55,19 @@ Notes:
 defaults to `invalidate=1` (drops the file's page cache before each job). Caught by checking
 `Disk stats` (~2 GiB read), not the headline number. Fixed with `--invalidate=0`;
 verified with `sdd: ios=0`. Always confirm a benchmark exercised the intended path.
+
+## Q4: random 4 KiB reads from disk
+
+`--rw=randread --bs=4k --direct=1 --runtime=30 --time_based`, 2 GiB file, 1 request in flight.
+
+| Run | IOPS | MiB/s | read p50 | read p99 |
+|---|---|---|---|---|
+| 1 | 3952 | 15.4 | ~221 µs | 619 µs |
+| 2 | 3947 | 15.4 | 219 µs | 652 µs |
+| 3 | 3983 | 15.6 | 223 µs | 627 µs |
+
+**Median: 3952 IOPS (15.4 MiB/s).** ~48x lower throughput than sequential reads.
+
+- Explained by latency at queue depth 1: 1 / ~250 µs ≈ 4000 IOPS (Little's law).
+- More throughput needs more requests in flight (threads / io_uring, M7).
+- Very stable (<1% spread); reads involve no allocation or flushing.
