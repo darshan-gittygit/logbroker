@@ -1,0 +1,40 @@
+fsync4k: (g=0): rw=write, bs=(R) 4096B-4096B, (W) 4096B-4096B, (T) 4096B-4096B, ioengine=psync, iodepth=1
+fio-3.36
+Starting 1 process
+fsync4k: Laying out IO file (1 file / 64MiB)
+
+fsync4k: (groupid=0, jobs=1): err= 0: pid=2752: Mon Dec  7 10:40:22 2026
+  write: IOPS=223, BW=895KiB/s (916kB/s)(26.2MiB/30004msec); 0 zone resets
+    clat (usec): min=11, max=2157, avg=62.58, stdev=64.29
+     lat (usec): min=12, max=2159, avg=63.64, stdev=64.38
+    clat percentiles (usec):
+     |  1.00th=[   23],  5.00th=[   29], 10.00th=[   34], 20.00th=[   39],
+     | 30.00th=[   43], 40.00th=[   47], 50.00th=[   50], 60.00th=[   53],
+     | 70.00th=[   60], 80.00th=[   67], 90.00th=[   92], 95.00th=[  147],
+     | 99.00th=[  289], 99.50th=[  375], 99.90th=[  701], 99.95th=[  938],
+     | 99.99th=[ 2147]
+   bw (  KiB/s): min=  344, max= 1240, per=100.00%, avg=895.49, stdev=180.36, samples=59
+   iops        : min=   86, max=  310, avg=223.59, stdev=45.09, samples=59
+  lat (usec)   : 20=0.61%, 50=51.00%, 100=39.33%, 250=7.66%, 500=1.13%
+  lat (usec)   : 750=0.19%, 1000=0.03%
+  lat (msec)   : 2=0.03%, 4=0.01%
+  fsync/fdatasync/sync_file_range:
+    sync (msec): min=2, max=108, avg= 4.40, stdev= 2.35
+    sync percentiles (msec):
+     |  1.00th=[    3],  5.00th=[    3], 10.00th=[    3], 20.00th=[    4],
+     | 30.00th=[    4], 40.00th=[    4], 50.00th=[    5], 60.00th=[    5],
+     | 70.00th=[    5], 80.00th=[    6], 90.00th=[    7], 95.00th=[    7],
+     | 99.00th=[   10], 99.50th=[   13], 99.90th=[   33], 99.95th=[   46],
+     | 99.99th=[  109]
+  cpu          : usr=0.83%, sys=3.88%, ctx=13420, majf=0, minf=12
+  IO depths    : 1=200.0%, 2=0.0%, 4=0.0%, 8=0.0%, 16=0.0%, 32=0.0%, >=64=0.0%
+     submit    : 0=0.0%, 4=100.0%, 8=0.0%, 16=0.0%, 32=0.0%, 64=0.0%, >=64=0.0%
+     complete  : 0=0.0%, 4=100.0%, 8=0.0%, 16=0.0%, 32=0.0%, 64=0.0%, >=64=0.0%
+     issued rwts: total=0,6710,0,6710 short=0,0,0,0 dropped=0,0,0,0
+     latency   : target=0, window=0, percentile=100.00%, depth=1
+
+Run status group 0 (all jobs):
+  WRITE: bw=895KiB/s (916kB/s), 895KiB/s-895KiB/s (916kB/s-916kB/s), io=26.2MiB (27.5MB), run=30004-30004msec
+
+Disk stats (read/write):
+  sdd: ios=0/20118, sectors=0/214688, merge=0/6719, ticks=0/25718, in_queue=41055, util=83.75%
