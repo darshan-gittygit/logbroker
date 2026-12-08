@@ -1,5 +1,7 @@
 # logbroker
 
+[![CI](https://github.com/darshan-gittygit/logbroker/actions/workflows/ci.yml/badge.svg)](https://github.com/darshan-gittygit/logbroker/actions/workflows/ci.yml)
+
 A log-structured message broker written from scratch in C++20 on Linux, in the style of Kafka: producers append messages to a durable, append-only log, and consumers read from it at their own pace by offset.
 
 I'm building it as a learning project, to understand systems engineering in depth: file I/O and crash recovery, durability (`fsync`), networking (`epoll`), zero-copy transfer, and concurrency. Every design decision is recorded with its alternatives and trade-offs in [`docs/decisions.md`](docs/decisions.md).
