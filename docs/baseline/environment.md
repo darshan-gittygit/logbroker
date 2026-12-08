@@ -14,4 +14,6 @@ GCC:        g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
 Clang:      Ubuntu clang version 18.1.3 (1ubuntu1)
 CMake:      cmake version 3.28.3
 fio:        fio-3.36
+SSD:        KIOXIA KBG50ZNV512G, NVMe, 512 GB (seen in WSL2 as virtual disk sdd)
+Host RAM:   15.7 GB total; ~84% in use on Windows when checked (2026-12-08)
 ```
