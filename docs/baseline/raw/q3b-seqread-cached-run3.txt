@@ -1,0 +1,28 @@
+seqread-cached: (g=0): rw=read, bs=(R) 1024KiB-1024KiB, (W) 1024KiB-1024KiB, (T) 1024KiB-1024KiB, ioengine=psync, iodepth=1
+fio-3.36
+Starting 1 process
+
+seqread-cached: (groupid=0, jobs=1): err= 0: pid=4543: Tue Dec  8 06:53:35 2026
+  read: IOPS=9990, BW=9990MiB/s (10.5GB/s)(2048MiB/205msec)
+    clat (usec): min=72, max=1085, avg=99.42, stdev=39.41
+     lat (usec): min=72, max=1085, avg=99.48, stdev=39.49
+    clat percentiles (usec):
+     |  1.00th=[   77],  5.00th=[   78], 10.00th=[   80], 20.00th=[   82],
+     | 30.00th=[   83], 40.00th=[   84], 50.00th=[   87], 60.00th=[   92],
+     | 70.00th=[   97], 80.00th=[  105], 90.00th=[  131], 95.00th=[  182],
+     | 99.00th=[  229], 99.50th=[  255], 99.90th=[  359], 99.95th=[  396],
+     | 99.99th=[ 1090]
+  lat (usec)   : 100=75.83%, 250=23.58%, 500=0.54%
+  lat (msec)   : 2=0.05%
+  cpu          : usr=0.00%, sys=99.02%, ctx=1, majf=0, minf=268
+  IO depths    : 1=100.0%, 2=0.0%, 4=0.0%, 8=0.0%, 16=0.0%, 32=0.0%, >=64=0.0%
+     submit    : 0=0.0%, 4=100.0%, 8=0.0%, 16=0.0%, 32=0.0%, 64=0.0%, >=64=0.0%
+     complete  : 0=0.0%, 4=100.0%, 8=0.0%, 16=0.0%, 32=0.0%, 64=0.0%, >=64=0.0%
+     issued rwts: total=2048,0,0,0 short=0,0,0,0 dropped=0,0,0,0
+     latency   : target=0, window=0, percentile=100.00%, depth=1
+
+Run status group 0 (all jobs):
+   READ: bw=9990MiB/s (10.5GB/s), 9990MiB/s-9990MiB/s (10.5GB/s-10.5GB/s), io=2048MiB (2147MB), run=205-205msec
+
+Disk stats (read/write):
+  sdd: ios=0/0, sectors=0/0, merge=0/0, ticks=0/0, in_queue=0, util=0.00%

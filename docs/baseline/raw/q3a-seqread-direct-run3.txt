@@ -1,0 +1,30 @@
+seqread-direct: (g=0): rw=read, bs=(R) 1024KiB-1024KiB, (W) 1024KiB-1024KiB, (T) 1024KiB-1024KiB, ioengine=psync, iodepth=1
+fio-3.36
+Starting 1 process
+
+seqread-direct: (groupid=0, jobs=1): err= 0: pid=4382: Tue Dec  8 06:49:23 2026
+  read: IOPS=759, BW=760MiB/s (797MB/s)(2048MiB/2696msec)
+    clat (usec): min=585, max=5335, avg=1311.82, stdev=265.15
+     lat (usec): min=585, max=5336, avg=1312.19, stdev=265.23
+    clat percentiles (usec):
+     |  1.00th=[  857],  5.00th=[  963], 10.00th=[ 1037], 20.00th=[ 1106],
+     | 30.00th=[ 1172], 40.00th=[ 1237], 50.00th=[ 1287], 60.00th=[ 1336],
+     | 70.00th=[ 1401], 80.00th=[ 1483], 90.00th=[ 1614], 95.00th=[ 1729],
+     | 99.00th=[ 2024], 99.50th=[ 2245], 99.90th=[ 3130], 99.95th=[ 3163],
+     | 99.99th=[ 5342]
+   bw (  KiB/s): min=716800, max=804864, per=100.00%, avg=778240.00, stdev=38423.89, samples=5
+   iops        : min=  700, max=  786, avg=760.00, stdev=37.52, samples=5
+  lat (usec)   : 750=0.20%, 1000=6.49%
+  lat (msec)   : 2=92.14%, 4=1.12%, 10=0.05%
+  cpu          : usr=0.52%, sys=6.31%, ctx=2048, majf=0, minf=268
+  IO depths    : 1=100.0%, 2=0.0%, 4=0.0%, 8=0.0%, 16=0.0%, 32=0.0%, >=64=0.0%
+     submit    : 0=0.0%, 4=100.0%, 8=0.0%, 16=0.0%, 32=0.0%, 64=0.0%, >=64=0.0%
+     complete  : 0=0.0%, 4=100.0%, 8=0.0%, 16=0.0%, 32=0.0%, 64=0.0%, >=64=0.0%
+     issued rwts: total=2048,0,0,0 short=0,0,0,0 dropped=0,0,0,0
+     latency   : target=0, window=0, percentile=100.00%, depth=1
+
+Run status group 0 (all jobs):
+   READ: bw=760MiB/s (797MB/s), 760MiB/s-760MiB/s (797MB/s-797MB/s), io=2048MiB (2147MB), run=2696-2696msec
+
+Disk stats (read/write):
+  sdd: ios=2003/2, sectors=4102144/72, merge=0/7, ticks=2484/5, in_queue=2494, util=88.31%

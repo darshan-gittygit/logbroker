@@ -20,7 +20,6 @@ Notes:
 - Overwrite is ~30% faster than fresh-file, i.e. the cost of allocating new blocks.
 - Fresh-file runs varied by ~20%. Report the median and range, not the best run.
 
-
 ## Q2: 4 KiB write + fsync after every write
 
 `--bs=4k --fsync=1 --size=64M --runtime=30`, fresh file each run.
@@ -39,3 +38,20 @@ Notes:
 - Long tail: fsync p99.9 up to 101 ms, max 223 ms.
 - ~3 device writes per fsync (Disk stats), likely data + metadata/journal because the file
   grows on every write. Hypothesis for M3: preallocating segments (fallocate) may reduce this.
+
+## Q3: sequential read, 1 MiB blocks
+
+| Case | Runs (MiB/s) | Median | CPU (sys) | Device reads |
+|---|---|---|---|---|
+| a. From disk (`--direct=1`) | 647, 740, 760 | **740** | ~6% | ~2 GiB per run |
+| b. From page cache (`--invalidate=0`, after warm-up) | 9526, 9309, 9990 | **9526** | ~97–99% | 0 |
+
+- Page-cache reads are ~13x faster than device reads: a tailing consumer vs a lagging one.
+- Cached reads are CPU-bound: one core copying page cache → user buffer. This copy is
+  what `sendfile` (M6) removes.
+- Cached runs lasted only ~0.2 s each, so they're less precise; treat ~13x as approximate.
+
+**Methodology lesson:** the first Q3b attempt read from disk despite a warm-up, because fio
+defaults to `invalidate=1` (drops the file's page cache before each job). Caught by checking
+`Disk stats` (~2 GiB read), not the headline number. Fixed with `--invalidate=0`;
+verified with `sdd: ios=0`. Always confirm a benchmark exercised the intended path.
