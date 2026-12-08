@@ -6,14 +6,14 @@ A log-structured message broker written from scratch in C++20 on Linux, in the s
 
 I'm building it as a learning project, to understand systems engineering in depth: file I/O and crash recovery, durability (`fsync`), networking (`epoll`), zero-copy transfer, and concurrency. Every design decision is recorded with its alternatives and trade-offs in [`docs/decisions.md`](docs/decisions.md).
 
-> **Status:** M0 (project skeleton) in progress. No broker functionality yet.
+> **Status:** M0 (project skeleton) complete. M1 (append-only log) next.
 
 ## Roadmap
 
 | Milestone | What it adds | Status |
 |---|---|---|
-| M0 | Build system, tests, sanitizers, hardware baseline | 🚧 in progress |
-| M1 | Append-only log on disk: record format, CRC32C checksums, crash recovery | ⏳ |
+| M0 | Build system, tests, sanitizers, hardware baseline | ✅ done |
+| M1 | Append-only log on disk: record format, CRC32C checksums, crash recovery | 🚧 next |
 | M2 | Log segments, sparse offset index, retention | ⏳ |
 | M3 | Durability: `fsync` policies, group commit | ⏳ |
 | M4 | TCP server: binary protocol, `epoll` event loop | ⏳ |

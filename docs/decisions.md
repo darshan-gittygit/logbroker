@@ -11,7 +11,7 @@ Each decision (ADR) records: **ID · Title · Status (proposed / accepted / supe
 ## Roadmap
 | # | Milestone | Status |
 |---|---|---|
-| M0 | Skeleton: CMake, sanitizers, test and benchmark harness, baseline disk measurements | in progress (environment setup + CMake skeleton assigned 2026-12-02) |
+| M0 | Skeleton: CMake, sanitizers, test and benchmark harness, baseline disk measurements | done (2026-12-08): skeleton, sanitizers, CI, disk baseline |
 | M1 | Single-partition append-only log: record format, CRC, torn-tail recovery | not started |
 | M2 | Segments, sparse index, read-by-offset, retention | not started |
 | M3 | Durability: fsync policies, group commit | not started (set up native dual-boot before this) |
